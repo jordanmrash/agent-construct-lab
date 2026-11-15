@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('fs'); const path=require('path'); const crypto=require('crypto');
-const ROOT=process.env.COWORK_ROOT||path.resolve(__dirname,'..','..');
-const DIR=path.join(ROOT,'AgentConstructLab','release4');
+const ROOT=process.env.COWORK_ROOT||path.resolve(__dirname,'..');
+const DIR=__dirname;
 const OUT=path.join(ROOT,'Outputs','2026-09-29 - Release 4 Compatibility');
 const construct=JSON.parse(fs.readFileSync(path.join(DIR,'certified-workspace-agent.construct.json'),'utf8'));
 const registry=JSON.parse(fs.readFileSync(path.join(ROOT,'Outputs','2026-09-29 - Release 4 Baseline','component-registry.json'),'utf8'));

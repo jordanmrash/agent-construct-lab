@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('fs'),path=require('path');
-const ROOT=process.env.COWORK_ROOT||path.resolve(__dirname,'..','..');
-const DIR=path.join(ROOT,'AgentConstructLab','release4');
+const ROOT=process.env.COWORK_ROOT||path.resolve(__dirname,'..');
+const DIR=__dirname;
 const COMP=path.join(ROOT,'Outputs','2026-09-29 - Release 4 Compatibility');
 const m=JSON.parse(fs.readFileSync(path.join(DIR,'behavioral-equivalence-matrix.json'),'utf8'));
 const checks=[]; const add=(id,ok,detail)=>checks.push({id,status:ok?'pass':'fail',detail:ok?undefined:detail});

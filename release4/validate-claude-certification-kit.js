@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('fs'),path=require('path');
-const ROOT=process.env.COWORK_ROOT||path.resolve(__dirname,'..','..');
-const DIR=path.join(ROOT,'AgentConstructLab','release4');
+const ROOT=process.env.COWORK_ROOT||path.resolve(__dirname,'..');
+const DIR=__dirname;
 const suite=JSON.parse(fs.readFileSync(path.join(DIR,'claude-certification-suite.json'),'utf8'));
 const pending=JSON.parse(fs.readFileSync(path.join(DIR,'claude-platform-evidence.pending.json'),'utf8'));
 const matrix=JSON.parse(fs.readFileSync(path.join(DIR,'behavioral-equivalence-matrix.json'),'utf8'));

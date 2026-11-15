@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('fs'),path=require('path'),cp=require('child_process');
-const ROOT=process.env.COWORK_ROOT||path.resolve(__dirname,'..','..');
-const DIR=path.join(ROOT,'AgentConstructLab','release4');
+const ROOT=process.env.COWORK_ROOT||path.resolve(__dirname,'..');
+const DIR=__dirname;
 const OUT=path.join(ROOT,'Outputs','2026-09-29 - Release 4 Microsoft 365 Evidence');
 const rel=p=>path.join(ROOT,...p.split('/'));
 const sources={

@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('fs'),path=require('path');
-const ROOT=process.env.COWORK_ROOT||path.resolve(__dirname,'..','..');
-const DIR=path.join(ROOT,'AgentConstructLab','release4');
+const ROOT=process.env.COWORK_ROOT||path.resolve(__dirname,'..');
+const DIR=__dirname;
 const handoff=fs.readFileSync(path.join(DIR,'claude-certification-handoff.md'),'utf8');
 const suite=JSON.parse(fs.readFileSync(path.join(DIR,'claude-certification-suite.json'),'utf8'));
 const checks=[];const add=(id,ok)=>checks.push({id,status:ok?'pass':'fail'});

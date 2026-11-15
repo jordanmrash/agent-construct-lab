@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('fs'),path=require('path');
-const ROOT=process.env.COWORK_ROOT||path.resolve(__dirname,'..','..');
-const DIR=path.join(ROOT,'AgentConstructLab','release4');
+const ROOT=process.env.COWORK_ROOT||path.resolve(__dirname,'..');
+const DIR=__dirname;
 const OUT=path.join(ROOT,'Outputs','2026-09-29 - Release 4 Claude Evidence Gap');
 const matrix=JSON.parse(fs.readFileSync(path.join(DIR,'behavioral-equivalence-matrix.json'),'utf8'));
 const manifest=JSON.parse(fs.readFileSync(path.join(ROOT,'Outputs','2026-09-29 - Release 4 Compatibility','claude-compatibility-manifest.json'),'utf8'));
