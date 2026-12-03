@@ -8,6 +8,7 @@ coverage/
 dist/
 build/
 Outputs/
+out/
 release4/release4-status.json
 CommandJobs/Logs/
 playwright-output/

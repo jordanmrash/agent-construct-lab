@@ -18,7 +18,11 @@ That is expected. The example measures scorer behavior with fictional result rec
 
 ## Another utility asks for private workspace inputs
 
-Not every shipped utility is portable or executed by the offline gate. Inspect its source and input contract. Do not point it at production data merely to satisfy an assumed directory layout.
+Five utilities need private evidence and read it from `ACL_WORKSPACE_ROOT`; without it they stop with a missing-input error. That is expected on a public checkout. Do not point the variable at production data merely to satisfy a directory layout.
+
+## Where did the results go?
+
+Under `out/` in the checkout, one folder per utility, or under `ACL_OUTPUT_DIR` when it is set. The release gate uses a temporary folder instead, so running it leaves the checkout unchanged.
 
 ## Disclosure or link check fails
 

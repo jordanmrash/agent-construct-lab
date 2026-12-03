@@ -3,9 +3,9 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 
-const ROOT = process.env.COWORK_ROOT || path.resolve(__dirname, '..', '..');
+const { ROOT, outDir } = require('./paths');
 const SRC = path.join(ROOT, 'JobFramework');
-const OUT = path.join(ROOT, 'Outputs', '2026-09-29 - Release 4 Baseline');
+const OUT = outDir('2026-09-29 - Release 4 Baseline');
 const REGISTRY = path.join(OUT, 'component-registry.json');
 const REPORT = path.join(OUT, 'release4-baseline.json');
 const EXCLUDE = new Set(['.baseline', '.locks', 'node_modules', '.git']);

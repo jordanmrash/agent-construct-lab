@@ -1,5 +1,5 @@
 """Offline public-repository gate. Standard library only; no live-system certification."""
-import ast, json, os, pathlib, re, subprocess, sys
+import ast, json, os, pathlib, re, subprocess, sys, tempfile
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 def main():
     files = subprocess.check_output(["git", "ls-files", "--cached", "--others", "--exclude-standard"], cwd=ROOT, text=True).splitlines()
@@ -36,13 +36,23 @@ def main():
             if p.suffix == ".py": ast.parse(p.read_text(encoding="utf-8-sig"), filename=rel)
             if p.suffix == ".json": json.loads(p.read_text(encoding="utf-8-sig"))
             if p.suffix == ".js": subprocess.run(["node", "--check", str(p)], check=True, capture_output=True, timeout=20)
+    def host_independence():
+        # Utilities must default to this checkout (release4/paths.js), never to a host workspace.
+        for rel in files:
+            if rel.startswith("release4/") and rel.endswith(".js"):
+                text = (ROOT / rel).read_text(encoding="utf-8-sig")
+                require("COWORK_ROOT" not in text, "Host-workspace variable in " + rel)
+                require(not re.search(r"path\.join\(ROOT,\s*'Outputs'", text), "Writes under a workspace Outputs folder: " + rel)
     check("public disclosure patterns and artifact names", scan)
     check("local Markdown link targets (anchors excluded)", links)
     check("Python AST, JSON parsing, JavaScript syntax", syntax)
-    commands = [["node", "release4/adapter-contract-selftest.js"], ["node", "release4/scoring-engine-selftest.js"], ["node", "examples/evidence-gate/run.js"]] if (ROOT / "release4").exists() else [[sys.executable, "examples/learning-cycle/run.py"]]
+    check("release4 utilities default to this checkout", host_independence)
+    commands = [["node", "release4/adapter-contract-selftest.js"], ["node", "release4/scoring-engine-selftest.js"], ["node", "release4/validate-claude-certification-kit.js"], ["node", "release4/validate-claude-handoff.js"], ["node", "examples/evidence-gate/run.js"]]
+    scratch = tempfile.mkdtemp(prefix="acl-release-check-")
     for cmd in commands:
         def run(cmd=cmd):
-            env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
+            env = {k: v for k, v in os.environ.items() if k not in ("COWORK_ROOT", "ACL_WORKSPACE_ROOT")}
+            env.update(PYTHONDONTWRITEBYTECODE="1", ACL_OUTPUT_DIR=scratch)
             r = subprocess.run(cmd, cwd=ROOT, env=env, text=True, capture_output=True, timeout=45)
             require(r.returncode == 0, r.stdout + r.stderr)
             print(r.stdout.strip())

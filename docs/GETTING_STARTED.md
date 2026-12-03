@@ -23,4 +23,4 @@ Change synthetic evidence in the example, not private operational records. A req
 
 ## What setup does not provide
 
-This checkout does not supply the private workspace layout assumed by some older utilities. The adapter self-test now resolves its shipped files beside itself. Other Release 4 utilities may still require external workspace inputs; the offline gate does not execute every utility. See [troubleshooting](TROUBLESHOOTING.md) before treating a missing input as a platform failure.
+This checkout does not supply private evidence. Five utilities run from the checkout alone and are executed by the gate; the other five read private inputs from `ACL_WORKSPACE_ROOT` (see the table in the [README](../README.md#what-runs-from-a-fresh-checkout)). Every utility writes under `out/` in the checkout unless `ACL_OUTPUT_DIR` is set, so a run never writes outside the repository by default. See [troubleshooting](TROUBLESHOOTING.md) before treating a missing input as a platform failure.

@@ -20,4 +20,4 @@ The public example imports `score(matrix, evidence)`. It reads the shipped matri
 
 ## Other utilities
 
-The tree also contains evidence assembly, compatibility-manifest generation and Claude handoff/kit validation utilities. They are not all executed by the new offline gate. Their external inputs and private-workspace assumptions require separate review. Do not infer their operational readiness from syntax checks.
+The Claude certification kit and handoff validators run from the checkout and are executed by the gate. Component baselining, compatibility-manifest generation, equivalence validation, Microsoft 365 evidence assembly and the Claude evidence-gap assessment read private inputs from `ACL_WORKSPACE_ROOT` and are not executed by the gate. All utilities resolve locations through `release4/paths.js` and write under `out/` or `ACL_OUTPUT_DIR`. Do not infer the operational readiness of the private-input utilities from syntax checks.
