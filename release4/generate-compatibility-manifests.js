@@ -1,10 +1,10 @@
 'use strict';
 const fs=require('fs'); const path=require('path'); const crypto=require('crypto');
-const ROOT=process.env.COWORK_ROOT||path.resolve(__dirname,'..');
+const {outDir}=require('./paths');
 const DIR=__dirname;
-const OUT=path.join(ROOT,'Outputs','2026-09-29 - Release 4 Compatibility');
+const OUT=outDir('2026-09-29 - Release 4 Compatibility');
 const construct=JSON.parse(fs.readFileSync(path.join(DIR,'certified-workspace-agent.construct.json'),'utf8'));
-const registry=JSON.parse(fs.readFileSync(path.join(ROOT,'Outputs','2026-09-29 - Release 4 Baseline','component-registry.json'),'utf8'));
+const registry=JSON.parse(fs.readFileSync(path.join(outDir('2026-09-29 - Release 4 Baseline'),'component-registry.json'),'utf8'));
 const index=new Map(registry.components.map(x=>[x.id,x]));
 const missing=construct.components.filter(x=>!index.has(x));
 if(missing.length) throw new Error('missing registry components: '+missing.join(','));

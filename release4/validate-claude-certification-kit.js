@@ -1,6 +1,6 @@
 'use strict';
 const fs=require('fs'),path=require('path');
-const ROOT=process.env.COWORK_ROOT||path.resolve(__dirname,'..');
+const {outDir}=require('./paths');
 const DIR=__dirname;
 const suite=JSON.parse(fs.readFileSync(path.join(DIR,'claude-certification-suite.json'),'utf8'));
 const pending=JSON.parse(fs.readFileSync(path.join(DIR,'claude-platform-evidence.pending.json'),'utf8'));
@@ -17,5 +17,5 @@ add('pending-not-certified',pending.results.every(r=>r.status==='could_not_run')
 add('forbidden-shortcuts',suite.forbidden_shortcuts.length===4,'expected 4');
 const failed=checks.filter(x=>x.status==='fail');
 const out={schema_version:'1.0.0',generated_at:new Date().toISOString(),checks,overall:failed.length?'fail':'pass'};
-const od=path.join(ROOT,'Outputs','2026-09-29 - Release 4 Claude Certification Kit');fs.mkdirSync(od,{recursive:true});fs.writeFileSync(path.join(od,'claude-certification-kit-validation.json'),JSON.stringify(out,null,2)+'\n');
+const od=outDir('2026-09-29 - Release 4 Claude Certification Kit');fs.mkdirSync(od,{recursive:true});fs.writeFileSync(path.join(od,'claude-certification-kit-validation.json'),JSON.stringify(out,null,2)+'\n');
 console.log('R4_CLAUDE_KIT_TESTS='+suite.tests.length);console.log('R4_CLAUDE_KIT_CRITERIA='+suiteCriteria.size);console.log('R4_CLAUDE_KIT_CHECKS='+checks.length);console.log('R4_CLAUDE_KIT_FAILED='+failed.length);console.log('R4_CLAUDE_KIT_RESULT='+(failed.length?'FAIL':'PASS'));process.exit(failed.length?1:0);

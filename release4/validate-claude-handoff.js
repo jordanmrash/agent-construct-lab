@@ -1,6 +1,6 @@
 'use strict';
 const fs=require('fs'),path=require('path');
-const ROOT=process.env.COWORK_ROOT||path.resolve(__dirname,'..');
+const {outDir}=require('./paths');
 const DIR=__dirname;
 const handoff=fs.readFileSync(path.join(DIR,'claude-certification-handoff.md'),'utf8');
 const suite=JSON.parse(fs.readFileSync(path.join(DIR,'claude-certification-suite.json'),'utf8'));
@@ -14,6 +14,6 @@ add('no-could-not-run-promotion',handoff.includes('Do not mark `could_not_run` a
 add('scoring-command',handoff.includes('score-platform-evidence.js'));
 add('certification-guard',handoff.includes('certified: true'));
 const failed=checks.filter(x=>x.status==='fail');
-const OUT=path.join(ROOT,'Outputs','2026-09-29 - Release 4 Claude Certification Handoff');fs.mkdirSync(OUT,{recursive:true});
+const OUT=outDir('2026-09-29 - Release 4 Claude Certification Handoff');fs.mkdirSync(OUT,{recursive:true});
 fs.writeFileSync(path.join(OUT,'claude-certification-handoff-validation.json'),JSON.stringify({schema_version:'1.0.0',generated_at:new Date().toISOString(),checks,overall:failed.length?'fail':'pass'},null,2)+'\n');
 console.log('R4_CLAUDE_HANDOFF_CHECKS='+checks.length);console.log('R4_CLAUDE_HANDOFF_FAILED='+failed.length);console.log('R4_CLAUDE_HANDOFF_RESULT='+(failed.length?'FAIL':'PASS'));process.exit(failed.length?1:0);
